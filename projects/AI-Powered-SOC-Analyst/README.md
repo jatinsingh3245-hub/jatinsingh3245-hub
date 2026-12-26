@@ -1,64 +1,81 @@
 # AI-Powered SOC Analyst
 
-A student project exploring how security-event analysis and alert correlation can help reduce repetitive work in a Security Operations Center (SOC).
+A Python + Streamlit educational prototype demonstrating security-event grouping, rule-based risk scoring, analyst summaries, and an analyst decision audit trail.
 
-> **Project status:** Working Streamlit demo was previously launched locally. The exact implementation, data sources, and live integrations must be verified against the current source code before describing them as production features.
+## Important scope note
 
-## Overview
+This version uses **synthetic sample events** with Wazuh/Suricata-style source labels. It does not connect to live Wazuh or Suricata instances, and it does not autonomously block hosts or perform incident response. Risk scoring and summaries are deterministic demo logic, not a trained AI model.
 
-Security teams can receive many alerts for related activity. This project explores a workflow for reviewing security events, grouping related alerts, and presenting useful context to an analyst.
+## Features
 
-## Intended workflow
-
-1. **Event input** — load security events or sample logs.
-2. **Normalization** — convert incoming records into a consistent structure.
-3. **Correlation** — identify related events using available fields such as source IP, destination host, event type, and time.
-4. **Prioritization** — help an analyst review events using severity and asset context, where implemented.
-5. **Dashboard** — present event information and investigation context in a Streamlit interface.
-
-## Technology
-
-- Python
-- Streamlit
-- Wazuh and Suricata are part of the project's intended security-tool ecosystem; verify live connectivity in the code/configuration before claiming an active integration.
+- Streamlit dashboard for sample security events
+- Groups events by source IP within a 30-minute rolling window
+- Simple, explainable risk score
+- Rule-based analyst summary
+- Approve/reject decisions recorded in `data/audit.json`
+- Severity filtering and event overview
 
 ## Run locally
 
-The demo was previously launched with:
+Python 3.10+ recommended.
 
 ```bash
-python -m streamlit run app.py
+python -m venv .venv
 ```
 
-Then open the local Streamlit URL shown in the terminal (commonly `http://localhost:8501`).
+Windows PowerShell:
 
-### Prerequisites
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-- Python installed
-- Project dependencies installed in your virtual environment
+macOS/Linux:
 
-If the repository includes a `requirements.txt`, install dependencies with:
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies and launch:
 
 ```bash
 pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-## Verification checklist
+Open the local URL printed by Streamlit (usually http://localhost:8501).
 
-Before presenting this as a live SOC integration, verify and document:
+## Project layout
 
-- [ ] Which log sources are actually connected.
-- [ ] Whether Wazuh events are ingested from a real Wazuh instance or sample data.
-- [ ] Whether Suricata EVE JSON logs are parsed from a real sensor or sample data.
-- [ ] How alerts are normalized and correlated.
-- [ ] What the dashboard displays for a known test event.
-- [ ] What happens for malformed or missing log fields.
-- [ ] Screenshots of the running application and representative test results.
+```text
+AI-Powered-SOC-Analyst/
+├── app.py
+├── soc_engine.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+└── data/
+    ├── events.json
+    └── audit.json
+```
 
-## Current limitations
+## Quick verification
 
-This README intentionally does not claim production deployment, autonomous incident response, measured detection accuracy, or live Wazuh/Suricata connectivity. Those claims should be added only after they are verified in the implementation.
+From this project directory, run:
+
+```bash
+python -c "from soc_engine import load_events, correlate_events; e=load_events('data/events.json'); c=correlate_events(e); print(f'{len(e)} events, {len(c)} clusters')"
+```
+
+Expected sample output: `6 events, 3 clusters`.
+
+## Next development steps
+
+- Add parsers for real Wazuh alert JSON and Suricata EVE JSON
+- Add authenticated ingestion and configuration for lab instances
+- Add tests for correlation edge cases and malformed input
+- Add asset criticality and analyst feedback evaluation
+- Add a validated ML/LLM component only when implemented and tested
 
 ## Author
 
-Jatin Singh — Computer Science Engineering student interested in AI, cybersecurity, and security automation.
+Jatin Singh
