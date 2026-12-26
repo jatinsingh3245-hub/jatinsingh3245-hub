@@ -25,7 +25,10 @@ AI agents · Cybersecurity · SOC automation · Threat intelligence · Software 
 
 ## 📌 Featured work
 
-Project repositories and demos will be linked here as they are published and documented. I prefer sharing projects with clear setup instructions, screenshots, and honest notes about what is implemented and what is still in progress.
+### [AI-Powered SOC Analyst](./projects/AI-Powered-SOC-Analyst/README.md)
+A student project exploring security-event analysis, alert correlation, and a Streamlit-based analyst dashboard. See the project documentation for setup guidance, intended workflow, and verification checklist.
+
+I prefer sharing projects with clear setup instructions, screenshots, and honest notes about what is implemented and what is still in progress.
 
 ## 🤝 Connect
 
