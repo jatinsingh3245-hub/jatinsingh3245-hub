@@ -1,0 +1,62 @@
+[
+  {
+    "id": "EVT-1001",
+    "timestamp": "2026-11-25T09:00:00Z",
+    "source": "Wazuh sample",
+    "src_ip": "198.51.100.24",
+    "dest": "web-01",
+    "event_type": "multiple_failed_logins",
+    "severity": "high",
+    "description": "Repeated failed login attempts (synthetic sample)."
+  },
+  {
+    "id": "EVT-1002",
+    "timestamp": "2026-11-25T09:07:00Z",
+    "source": "Suricata EVE sample",
+    "src_ip": "198.51.100.24",
+    "dest": "web-01",
+    "event_type": "suspicious_scan",
+    "severity": "medium",
+    "description": "Port scan pattern (synthetic sample)."
+  },
+  {
+    "id": "EVT-1003",
+    "timestamp": "2026-11-25T09:14:00Z",
+    "source": "Wazuh sample",
+    "src_ip": "198.51.100.24",
+    "dest": "db-01",
+    "event_type": "authentication_anomaly",
+    "severity": "critical",
+    "description": "Unusual authentication activity (synthetic sample)."
+  },
+  {
+    "id": "EVT-1004",
+    "timestamp": "2026-11-25T10:30:00Z",
+    "source": "Wazuh sample",
+    "src_ip": "203.0.113.77",
+    "dest": "workstation-04",
+    "event_type": "policy_violation",
+    "severity": "low",
+    "description": "Local policy warning (synthetic sample)."
+  },
+  {
+    "id": "EVT-1005",
+    "timestamp": "2026-11-25T10:35:00Z",
+    "source": "Suricata EVE sample",
+    "src_ip": "203.0.113.77",
+    "dest": "workstation-04",
+    "event_type": "dns_anomaly",
+    "severity": "medium",
+    "description": "Unusual DNS request pattern (synthetic sample)."
+  },
+  {
+    "id": "EVT-1006",
+    "timestamp": "2026-11-25T11:15:00Z",
+    "source": "Wazuh sample",
+    "src_ip": "192.0.2.55",
+    "dest": "file-02",
+    "event_type": "file_integrity_change",
+    "severity": "high",
+    "description": "Unexpected file modification (synthetic sample)."
+  }
+]
